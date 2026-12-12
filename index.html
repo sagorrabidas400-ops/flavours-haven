@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Flavours Haven | Burgers, Fried Chicken, Shawarma & Momos in Rajshahi</title>
+<meta name="description" content="Flavours Haven, Rajshahi. Burgers, fried chicken, wings, rolls, swarma, momos, chowmin, coffee and tea. See the full menu, call 01628783441 to order, and get directions.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:title" content="Flavours Haven, Rajshahi - Taste the Delight">
+<meta property="og:description" content="Full menu with prices, order by phone and get directions.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --maroon:#6E1212; --flame:#E4481B; --sun:#FFD84A; --sun-2:#FFC21F; --cream:#FFF8E1; --ink:#2A1410; --muted:#6B5A4E; --line:#E7D9B0;
+  --display:"Bricolage Grotesque","Arial Black",system-ui,sans-serif;
+  --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--body);color:var(--ink);background:var(--cream);line-height:1.6;font-size:17px}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--maroon);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+img{max-width:100%;display:block}
+
+header{background:var(--sun);position:sticky;top:0;z-index:5;border-bottom:3px solid var(--maroon)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:68px}
+.brand img{height:54px;width:auto}
+nav{display:flex;gap:22px;align-items:center}
+nav a{text-decoration:none;font-weight:600;color:var(--maroon)}
+nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--flame);color:#fff;font:600 16px var(--body);text-decoration:none;padding:12px 24px;border-radius:999px;border:0;cursor:pointer}
+.btn:hover{background:#C93A12}
+.btn.dark{background:var(--maroon)}
+.btn.dark:hover{background:#520C0C}
+.btn.line{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+.btn.line:hover{background:var(--maroon);color:#fff}
+@media(max-width:640px){nav a.hide{display:none}}
+
+.hero{background:linear-gradient(135deg,var(--sun) 0%,#FFE98C 60%,var(--cream) 100%)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:30px;align-items:center;padding-top:48px;padding-bottom:56px}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(40px,6.4vw,76px);line-height:1;letter-spacing:-.025em;color:var(--maroon)}
+.hero h1 em{font-style:normal;color:var(--flame)}
+.hero p{font-size:20px;max-width:34ch;margin:20px 0 28px}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero img{width:100%;max-width:420px;justify-self:center;filter:drop-shadow(0 14px 18px rgba(110,18,18,.25))}
+@media(max-width:780px){.hero .wrap{grid-template-columns:1fr;padding-top:28px}.hero img{max-width:280px;order:-1}}
+
+section{padding:68px 0}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(32px,5vw,50px);letter-spacing:-.02em;line-height:1.05;color:var(--maroon)}
+.lead{color:var(--muted);margin-top:10px;max-width:54ch}
+
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:30px}
+.gallery figure{position:relative;border-radius:10px;overflow:hidden;background:var(--sun);aspect-ratio:4/3;border:2px solid var(--maroon)}
+.gallery img{width:100%;height:100%;object-fit:cover}
+.gallery figcaption{position:absolute;left:0;bottom:0;background:var(--maroon);color:var(--sun);font:800 15px var(--display);padding:6px 14px;border-top-right-radius:10px}
+@media(max-width:640px){.gallery{grid-template-columns:repeat(2,1fr)}}
+
+.menu{background:#fff;border-top:3px solid var(--maroon);border-bottom:3px solid var(--maroon)}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin:28px 0 6px}
+.tabs button{font:600 16px var(--body);padding:10px 20px;border-radius:999px;border:2px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer}
+.tabs button[aria-selected="true"]{background:var(--maroon);color:var(--sun)}
+.groups{display:grid;grid-template-columns:repeat(2,1fr);gap:26px 34px;margin-top:22px;align-items:start}
+.group h3{font-family:var(--display);font-weight:800;font-size:24px;color:#fff;background:var(--maroon);display:inline-block;padding:4px 16px;border-radius:6px;transform:rotate(-1deg)}
+.item{display:grid;grid-template-columns:auto 1fr auto;align-items:baseline;gap:8px;padding:11px 0;border-bottom:1px dashed var(--line)}
+.item:last-child{border-bottom:0}
+.item b{font-family:var(--display);font-weight:800;font-size:18px}
+.item small{color:var(--muted);font-size:14px;font-weight:400;margin-left:6px}
+.item .dots{border-bottom:3px dotted var(--line);transform:translateY(-4px);min-width:16px}
+.item .price{font-weight:600;white-space:nowrap}
+.note{font-size:14px;color:var(--muted);margin-top:24px}
+@media(max-width:760px){.groups{grid-template-columns:1fr}}
+
+.visit{background:var(--sun)}
+.visit .grid{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start}
+.visit dl{margin-top:22px;display:grid;gap:16px}
+.visit dt{font-weight:600;color:var(--maroon)}
+.visit dd a{font-family:var(--display);font-weight:800;font-size:28px;text-decoration:none}
+.visit .cta{margin-top:26px}
+.pay{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.pay span{font-family:var(--display);font-weight:800;font-size:28px}
+.copy{font:600 14px var(--body);padding:7px 16px;border-radius:999px;border:2px solid var(--maroon);background:transparent;color:var(--maroon);cursor:pointer}
+.copy:hover{background:var(--maroon);color:#fff}
+.map{border:3px solid var(--maroon);border-radius:10px;overflow:hidden;background:#eee}
+.map iframe{display:block;width:100%;height:380px;border:0}
+@media(max-width:780px){.visit .grid{grid-template-columns:1fr}}
+
+footer{background:var(--maroon);color:#F6D9B0;padding:26px 0 30px;font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer a{color:var(--sun)}
+
+.bar{display:none}
+@media(max-width:640px){
+  .bar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:6;gap:10px;padding:10px 14px;background:var(--maroon)}
+  .bar a{flex:1;text-align:center}
+  body{padding-bottom:68px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!--
+  HOW TO EDIT: scroll to the <script> at the bottom and change CONFIG (phone, address, links)
+  or MENU (names and prices). Save, then upload the whole folder again.
+-->
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="Flavours Haven home"><img src="img/logo.png" alt="Flavours Haven - Taste the Delight"></a>
+    <nav aria-label="Main">
+      <a class="hide" href="#menu">Menu</a>
+      <a class="hide" href="#visit">Find us</a>
+      <a class="btn" id="navCall" href="#visit">Order now</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Hot, crispy and <em>made to order</em> in Rajshahi.</h1>
+        <p>Burgers, fried chicken, rolls, swarma, momos and chowmin. Taste the delight.</p>
+        <div class="cta">
+          <a class="btn" href="#menu">See the menu</a>
+          <a class="btn dark" id="heroCall" href="#visit">Call to order</a>
+        </div>
+      </div>
+      <img src="img/logo.png" alt="Flavours Haven logo with a burger, pizza slice and cold drink">
+    </div>
+  </div>
+
+  <section id="food">
+    <div class="wrap">
+      <h2>From our kitchen</h2>
+      <p class="lead">A few favourites. The full list with prices is just below.</p>
+      <div class="gallery">
+        <figure><img src="img/chickenburger.jpg" alt="Chicken burger with fries" loading="lazy"><figcaption>Burgers</figcaption></figure>
+        <figure><img src="img/wings.jpg" alt="Crispy chicken wings in a paper basket" loading="lazy"><figcaption>Wings</figcaption></figure>
+        <figure><img src="img/roll1.jpg" alt="Grilled chicken roll" loading="lazy"><figcaption>Rolls</figcaption></figure>
+        <figure><img src="img/friedchicken.jpg" alt="Crispy fried chicken on a plate" loading="lazy"><figcaption>Fried chicken</figcaption></figure>
+        <figure><img src="img/sandwich.jpg" alt="Grilled sandwich" loading="lazy"><figcaption>Sandwich</figcaption></figure>
+        <figure><img src="img/pop.jpg" alt="Crispy chicken pop in a paper box" loading="lazy"><figcaption>Pop</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="menu" id="menu">
+    <div class="wrap">
+      <h2>Menu and prices</h2>
+      <p class="lead">All prices are in taka (৳).</p>
+      <div class="tabs" role="tablist" aria-label="Menu categories" id="tabs"></div>
+      <div class="groups" id="groups" aria-live="polite"></div>
+      <p class="note">Prices and availability may change. Please confirm when you order.</p>
+    </div>
+  </section>
+
+  <section class="visit" id="visit">
+    <div class="wrap grid">
+      <div>
+        <h2>Order or visit us</h2>
+        <dl>
+          <div><dt>Order by phone or WhatsApp</dt><dd><a id="phoneLink" href="#"></a></dd></div>
+          <div id="payRow" hidden><dt id="payLabel">Online payment</dt><dd class="pay"><span id="payNum"></span><button type="button" class="copy" id="copyBtn">Copy number</button></dd></div>
+          <div><dt>Address</dt><dd id="addr"></dd></div>
+          <div id="hoursRow" hidden><dt>Opening hours</dt><dd id="hours"></dd></div>
+        </dl>
+        <div class="cta">
+          <a class="btn" id="callBtn" href="#">Call now</a>
+          <a class="btn dark" id="waBtn" href="#" target="_blank" rel="noopener">WhatsApp</a>
+          <a class="btn line" id="dirBtn" href="#" target="_blank" rel="noopener">Get directions</a>
+        </div>
+      </div>
+      <div class="map">
+        <iframe title="Flavours Haven location on Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade" id="mapFrame"></iframe>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; <span id="yr"></span> Flavours Haven, Rajshahi. Taste the delight.</span>
+    <a id="mapsLink" href="#" target="_blank" rel="noopener">View on Google Maps</a>
+  </div>
+</footer>
+
+<div class="bar">
+  <a class="btn" id="barCall" href="#">Call to order</a>
+  <a class="btn line" id="barDir" href="#" target="_blank" rel="noopener" style="background:var(--sun)">Directions</a>
+</div>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+const CONFIG = {
+  phone: "01628783441",
+  payNumber: "01628783441",            // bKash / Nagad number. Set "" to hide
+  payLabel: "Pay online with bKash or Nagad",
+  whatsapp: "8801628783441",          // country code + number, no + sign. Set "" to hide the WhatsApp button
+  address: "Flavours Haven, Rajshahi, Bangladesh",   // put the full street address here
+  hours: "",                          // example: "Every day, 11:00 AM to 11:00 PM". Leave empty to hide
+  lat: 24.3788625, lng: 88.5975469,
+  mapsUrl: "https://www.google.com/maps/place/Flavours+Haven/@24.3788767,88.5948856,17z/data=!4m14!1m7!3m6!1s0x39fbef004d00db15:0xddc3e219aa8cabce!2sFlavours+Haven!8m2!3d24.3788625!4d88.5975469!16s%2Fg%2F11yw984md5!3m5!1s0x39fbef004d00db15:0xddc3e219aa8cabce!8m2!3d24.3788625!4d88.5975469!16s%2Fg%2F11yw984md5"
+};
+
+// [name, note, price]. Tabs > groups > items.
+const MENU = {
+  "Starters & snacks": {
+    "Appetizer": [["Potato Wedges","8 pcs","70"],["Mozzarella Sticks","4 pcs","160"],["Nuggets","","90"],["Nachos","","150"],["Doi Fuchka","10 pcs","150"],["Oven Baked Pasta","","100"],["French Fries","","90"]],
+    "Fried Chicken": [["Crispy","1 pc / 2 pcs","70 / 130"],["Thai","1 pc / 2 pcs","70 / 130"],["BBQ","2 pcs","150"],["Korean","2 pcs","150"]],
+    "Wings": [["Crispy Wings","4 pcs","130"],["BBQ Wings","4 pcs","180"]],
+    "Pop": [["Crispy","8 pcs","120"],["Thai","8 pcs","140"],["BBQ","8 pcs","180"]],
+    "Sandwich": [["Classic Chicken","2 pcs","90"],["Smoked Chicken","4 pcs","150"],["Beef Special","4 pcs","250"]]
+  },
+  "Burgers": {
+    "Chicken Burger": [["Crispy","","90"],["BBQ Single Patty","","120"],["Mexican Chili","","100"],["White House","","90"],["American Delight","","150"]],
+    "Beef Burger": [["Korean Spicy","","150"],["Brasilian Bomb","","180"],["Double Patty","","Ask"]]
+  },
+  "Rolls & swarma": {
+    "Chicken Roll": [["Indian Style","","80"],["BBQ Chicken","","90"],["Flavours Special","","100"]],
+    "Beef Roll": [["Deshi Beef","","150"],["Masala Beef","","170"]],
+    "Chicken Swarma": [["Mexican Swarma","","130"],["Arabian Swarma","","130"],["Crispy Swarma","","120"]],
+    "Beef Swarma": [["Turkish Beef","","220"],["Juicy American","","250"]]
+  },
+  "Chowmin, boxes & momos": {
+    "Chowmin": [["Classic Chicken","","150"],["Classic Beef","","280"]],
+    "Meat Box": [["Classic Mini","","120"],["Crispy & Crunchy","","200"],["Grilled Juicy","","220"],["Beef Box","","300"]],
+    "Momos": [["Steamed","5 pcs","120"],["Fried","5 pcs","140"]]
+  },
+  "Coffee, tea & drinks": {
+    "Coffee & Tea": [["Black Coffee","","30"],["Milk Coffee","","50"],["Flavours Special","","90"],["Masala Milk Tea","","70"],["Masala Black Tea","","30"],["Milk Tea","","50"]],
+    "Beverages": [["Iced Cold Coffee","","70"],["Strawberry Milk Shake","","70"],["Chocolate Milk Shake","","80"],["Vanilla Milk Shake","","70"],["Lemon Mint","","50"],["Lemon Juice","","40"]],
+    "Ayurveda Tea": [["Rosella Tea (Hibiscus)","","70"],["Blue Tea (Butterfly Pea Flower)","","75"],["Berry Tea (Sea Buckthorn)","","100"],["Lemongrass Tea","","50"],["Rosemary Tea","","50"],["LemonMint Tea","","30"],["Greenleaf Tea","","30"],["Gurer Hyderabadi Masala Tea","","50"]]
+  },
+  "Add-ons": {
+    "Extras & sauces": [["Slice Cheese","","40"],["Mozzarella Cheese","","70"],["Chilli Sauce","","10"],["Honey Mustard Sauce","","20"],["Garlic Mixed Sauce","","20"],["Naga","","50"]]
+  }
+};
+/* ===== END OF EDIT PART ===== */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>\"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const tel = "tel:" + CONFIG.phone.replace(/\s/g,"");
+const dir = "https://www.google.com/maps/dir/?api=1&destination=" + CONFIG.lat + "," + CONFIG.lng;
+
+$("yr").textContent = new Date().getFullYear();
+$("addr").textContent = CONFIG.address;
+$("phoneLink").textContent = CONFIG.phone; $("phoneLink").href = tel;
+["navCall","heroCall","callBtn","barCall"].forEach(id => $(id).href = tel);
+$("dirBtn").href = dir; $("barDir").href = dir; $("mapsLink").href = CONFIG.mapsUrl;
+$("mapFrame").src = "https://maps.google.com/maps?q=" + CONFIG.lat + "," + CONFIG.lng + "&z=17&output=embed";
+if (CONFIG.payNumber){
+  $("payNum").textContent = CONFIG.payNumber; $("payLabel").textContent = CONFIG.payLabel; $("payRow").hidden = false;
+  $("copyBtn").addEventListener("click", () => {
+    const done = () => { $("copyBtn").textContent = "Copied"; setTimeout(() => $("copyBtn").textContent = "Copy number", 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(CONFIG.payNumber).then(done, () => {});
+  });
+}
+if (CONFIG.hours){ $("hours").textContent = CONFIG.hours; $("hoursRow").hidden = false; }
+if (CONFIG.whatsapp) $("waBtn").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent("Hello Flavours Haven, I would like to order:");
+else $("waBtn").hidden = true;
+
+const tabs = $("tabs"), groups = $("groups");
+function show(tab){
+  tabs.querySelectorAll("button").forEach(b => b.setAttribute("aria-selected", b.dataset.tab === tab));
+  groups.innerHTML = Object.entries(MENU[tab]).map(([g, items]) =>
+    '<div class="group"><h3>'+esc(g)+'</h3>'+items.map(([n,d,p]) =>
+      '<div class="item"><span><b>'+esc(n)+'</b>'+(d?'<small>'+esc(d)+'</small>':'')+'</span><span class="dots"></span>'+
+      '<span class="price">'+(/^\d/.test(p)?'৳ ':'')+esc(p)+'</span></div>').join("")+'</div>').join("");
+}
+Object.keys(MENU).forEach((t,i) => {
+  const b = document.createElement("button");
+  b.textContent = t; b.dataset.tab = t; b.setAttribute("role","tab");
+  b.addEventListener("click", () => show(t));
+  tabs.appendChild(b);
+  if (i === 0) show(t);
+});
+</script>
+</body>
+</html>
